@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Bus Tickets</title>
+    <link rel="stylesheet" href="home.css">
+  
+</head>
+<body> 
+    <nav>
+    <div class="logo">
+    <h1>Click2Book</h1>
+    </div>
+
+    <div class="links">
+        <a href="index.html" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">Home</a>
+        <a href="about.html" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">About</a>
+        <a href="service.html" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="500">Terms & Conditions</a>
+        <a href="help.html" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="600">Need Help?</a>
+    </div>
+    </nav>
+    
+    <section class="booking">
+        
+        <div class="booking-box">
+            <div class="input-group">
+                <i class="fa-solid fa-bus"></i>
+                <input type="text" id="fromStation" placeholder="From Station" onclick="toggleDropdown('fromDropdown')">
+                <div id="fromDropdown" class="dropdown">
+                    <div class="dropdown-item">Chennai</div>
+                    <div class="dropdown-item">Coimbatore</div>
+                    <div class="dropdown-item">Madurai</div>
+                    <div class="dropdown-item">Tiruchirappalli</div>
+                    <div class="dropdown-item">Salem</div>
+                    <div class="dropdown-item">Tirunelveli</div>
+                    <div class="dropdown-item">Erode</div>
+                    <div class="dropdown-item">Vellore</div>
+                    <div class="dropdown-item">Thoothukudi</div>
+                    <div class="dropdown-item">Dindigul</div>
+                    <div class="dropdown-item">Thanjavur</div>
+                    <div class="dropdown-item">Ranipet</div>
+                    <div class="dropdown-item">Cuddalore</div>
+                </div>
+            </div>
+        
+            <div class="input-group">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" id="toStation" placeholder="To Station" onclick="toggleDropdown('toDropdown')">
+                <div id="toDropdown" class="dropdown">
+                    <div class="dropdown-item">Chennai</div>
+                    <div class="dropdown-item">Coimbatore</div>
+                    <div class="dropdown-item">Madurai</div>
+                    <div class="dropdown-item">Tiruchirappalli</div>
+                    <div class="dropdown-item">Salem</div>
+                    <div class="dropdown-item">Tirunelveli</div>
+                    <div class="dropdown-item">Erode</div>
+                    <div class="dropdown-item">Vellore</div>
+                    <div class="dropdown-item">Thoothukudi</div>
+                    <div class="dropdown-item">Dindigul</div>
+                    <div class="dropdown-item">Thanjavur</div>
+                    <div class="dropdown-item">Ranipet</div>
+                    <div class="dropdown-item">Cuddalore</div>
+                </div>
+            </div>
+        
+        
+            
+
+            <div class="input-group">
+                <i class="fa-solid fa-calendar"></i>
+                <input type="date" id="travelDate">
+            </div>
+
+            <button onclick="setDate('today')">Today</button>
+            <button onclick="setDate('tomorrow')">Tomorrow</button>
+            <button class="search-btn" onclick="searchBuses()">Search</button>
+
+             
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers">
+        <div class="scroll-container">
+        <div class="offer-card">
+            <img src="/static/Holi.jpg" alt="Holi Offer">
+            <div class="offer-text">
+                <p>Travel this HOLI & get ₹500 off</p>
+                <span>Code: HOLI2025</span>
+            </div>
+            
+        </div>
+        
+        <div class="offer-card">
+            <img src="/static/wedding.jpg" alt="Wedding Offer">
+            <div class="offer-text">
+                <p>Travelling for a Wedding? ₹500 off</p>
+        </div>
+        </div>
+        <div class="offer-card">
+            <img src="/static/icici.jpg" alt="ICICI Offer">
+            <div class="offer-text">
+            <p>ICICI Bank Flat ₹200 off</p>
+            <span>Code: ICICI200</span>
+            </div>
+        </div>
+    </div>
+    </section>
+    <section>
+        <div class="content">
+            <h2>Why Choose Click2Book for Bus Ticket Booking ?</h2>
+            <p>
+                Click2Book is India’s fastest growing online ticket booking platform. Click2Book is the official ticketing partner of several State Road Transport Corporation (SRTC) operators and over 4000+ private bus partners covering more than 3,50,000 bus route
+            </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+       
+
+        <div class="feature-card">
+            
+            <h3>3,50,000+ Bus Routes</h3>
+            <p>offering unparalleled choices for your travel needs</p>
+        </div>
+    
+        <div class="feature-card">
+            
+            <h3>4000+ Bus Partners</h3>
+            <p>ranging from State RTCs to private partners</p>
+        </div>
+    
+        <div class="feature-card">
+            
+            <h3>Fastest Bus Booking</h3>
+            <p>swift and seamless bus ticket booking experience</p>
+        </div>
+    
+        <div class="feature-card">
+          
+            <h3>24/7 Customer Support</h3>
+            <p>available for all your bus booking needs</p>
+        </div>
+    
+        <div class="scroll-arrow">
+            <span>&#8250;</span> <!-- Right Arrow Icon -->
+        </div>
+    </section>
+
+    
+   
+<script>
+    function searchBuses() {
+    const source = document.getElementById("fromStation").value.trim();
+    const destination = document.getElementById("toStation").value.trim();
+    const date = document.getElementById("travelDate").value;
+
+    if (!source || !destination || !date) {
+        alert("Please select source, destination, and date!");
+        return;
+    }
+
+    // ✅ Store in localStorage
+    localStorage.setItem("source", source);
+    localStorage.setItem("destination", destination);
+    localStorage.setItem("travelDate", date);
+
+    // ✅ Redirect to bus list page
+    window.location.href = `buslist.html?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}&date=${encodeURIComponent(date)}`;
+}
+
+</script>
+
+
+    <script>
+        // Toggle dropdown for the correct input field
+function toggleDropdown(dropdownId) {
+    let dropdown = document.getElementById(dropdownId);
+
+    // Close all dropdowns first
+    document.querySelectorAll(".dropdown").forEach(d => {
+        if (d.id !== dropdownId) d.style.display = "none";
+    });
+
+    // Toggle the current dropdown
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close dropdown when clicking outside
+document.addEventListener("click", function(event) {
+    let fromInput = document.getElementById("fromStation");
+    let fromDropdown = document.getElementById("fromDropdown");
+
+    let toInput = document.getElementById("toStation");
+    let toDropdown = document.getElementById("toDropdown");
+
+    if (!fromInput.contains(event.target) && !fromDropdown.contains(event.target)) {
+        fromDropdown.style.display = "none";
+    }
+
+    if (!toInput.contains(event.target) && !toDropdown.contains(event.target)) {
+        toDropdown.style.display = "none";
+    }
+});
+
+// Set clicked dropdown value into the corresponding input field
+document.querySelectorAll("#fromDropdown .dropdown-item").forEach(item => {
+    item.addEventListener("click", function() {
+        document.getElementById("fromStation").value = this.textContent; // Updates From Station
+        document.getElementById("fromDropdown").style.display = "none"; // Hide dropdown
+    });
+});
+
+document.querySelectorAll("#toDropdown .dropdown-item").forEach(item => {
+    item.addEventListener("click", function() {
+        document.getElementById("toStation").value = this.textContent; // Updates To Station
+        document.getElementById("toDropdown").style.display = "none"; // Hide dropdown
+    });
+});
+
+
+function setDate(day) {
+    let dateInput = document.getElementById("travelDate");
+    let today = new Date();
+    
+    if (day === "tomorrow") {
+        today.setDate(today.getDate() + 1); // Move to the next day
+    }
+    
+    let formattedDate = today.toISOString().split("T")[0]; // Format: YYYY-MM-DD
+    dateInput.value = formattedDate;
+}
+
+
+
+       
+
+        
+    </script>
+    
+</body>
+</html>

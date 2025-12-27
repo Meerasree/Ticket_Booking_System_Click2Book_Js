@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Passenger Confirmation</title>
+    <link rel="stylesheet" href="confirmation.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Click2Book</h1>
+        
+    </header>
+
+    <main>
+        <section class="confirmation-box">
+            <h2>TICKET</h2>
+            <div class="details-grid">
+              <!-- Left Column -->
+              <div class="left-column">
+                <p><strong>Passenger Name:</strong> <span id="passengerName"></span></p>
+                <p><strong>Contact Number:</strong> <span id="contactNumber"></span></p>
+                <p><strong>Total Fare:</strong> ₹<span id="totalFare"></span></p>
+                <p><strong>Price Per Seat:</strong> ₹<span id="pricePerSeat"></span></p>
+              </div>
+          
+              <!-- Right Column -->
+              <div class="right-column">
+                <p><strong>Seat Number:</strong> <span id="seatNumbers"></span></p>
+                <p><strong>Departure Date:</strong> <span id="departureDate"></span></p>
+                <p><strong>Departure Time:</strong> <span id="departureTime"></span></p>
+                <p><strong>Pickup Point:</strong> <span id="source"></span></p>
+                <p><strong>Dropping Point:</strong> <span id="destination"></span></p>
+              </div>
+            </div>
+          
+            <div class="note">
+              <p>**** Note: If your transaction is completed but you don't get a ticket, please contact our operator.</p>
+              <p>**** Ensure that you'll be redirected to our website after payment.</p>
+              <p>**** Ticket is confirmed once payment is received.</p>
+            </div>
+          </section>
+          
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Retrieve user info from localStorage
+            const user = JSON.parse(localStorage.getItem("userDetails")) || {};
+            const selectedSeats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
+            const totalFare = localStorage.getItem("totalPrice") || "0";
+            const pricePerSeat = localStorage.getItem("selectedBusPrice") || "0";
+        
+            // Retrieve route and timing info if you stored them earlier (optional defaults used here)
+            const source = localStorage.getItem("source") || "N/A";
+            const destination = localStorage.getItem("destination") || "N/A";
+            const departureTime = localStorage.getItem("departureTime") || "N/A";
+            const departureDate = localStorage.getItem("travelDate") || "N/A";
+        
+            // Populate UI fields
+            document.getElementById("passengerName").textContent = user.name || "N/A";
+            document.getElementById("contactNumber").textContent = user.phone || "N/A";
+            document.getElementById("seatNumbers").textContent = selectedSeats.length ? selectedSeats.join(", ") : "N/A";
+            document.getElementById("totalFare").textContent = totalFare;
+            document.getElementById("departureDate").textContent = departureDate;
+            document.getElementById("departureTime").textContent = departureTime;
+            document.getElementById("source").textContent = source;
+            document.getElementById("destination").textContent = destination;
+            document.getElementById("pricePerSeat").textContent = pricePerSeat;
+        });
+        </script>
+        
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection</title>
+    <link rel="stylesheet" href="seats.css">
+</head>
+<body>
+<div class="container">
+    <h2>Select Your Seats</h2>
+    <div id="legend">
+        <div><span class="seat available"></span> Available Seats</div>
+        <div><span class="seat booked"></span> Booked</div>
+    </div>
+
+    <div class="bus-layout" id="bus-layout"></div>
+
+    <div class="summary">
+        <h3>Seat Price: ₹<span id="seat-price">0</span></h3>
+        <h3>Selected Seats: <span id="selected-seats">None</span></h3>
+        <h3>Total Price: ₹<span id="total-price">0</span></h3>
+        <button id="confirm-btn">Confirm Booking</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const layout = document.getElementById("bus-layout");
+        const selectedSeatsEl = document.getElementById("selected-seats");
+        const totalPriceEl = document.getElementById("total-price");
+        const seatPriceEl = document.getElementById("seat-price");
+        const confirmBtn = document.getElementById("confirm-btn");
+
+        const busType = localStorage.getItem("selectedBusType") || "AC Sleeper";
+        let seatPrice = parseInt(localStorage.getItem("selectedBusPrice")) || 500;
+        seatPriceEl.textContent = seatPrice;
+        let selectedSeats = [];
+
+        const bookedSeats = ["1W", "6W", "8A", "10W", "11A", "31W", "1UB", "4UB", "7UB", "5UB", "6UB"];
+
+        function createSeat(number, classes = []) {
+            const seat = document.createElement("div");
+            seat.classList.add("seat", ...classes);
+            seat.dataset.seatNumber = number;
+            seat.innerHTML = `<input type="checkbox"> <span>${number}</span>`;
+
+            if (bookedSeats.includes(number)) {
+                seat.classList.add("booked");
+                seat.querySelector("input").disabled = true;
+            }
+
+            seat.addEventListener("click", (e) => {
+                if (!seat.classList.contains("booked") && e.target.tagName !== "INPUT") {
+                    seat.classList.toggle("selected");
+                    seat.querySelector("input").checked = seat.classList.contains("selected");
+                    updateSelection();
+                }
+            });
+
+            return seat;
+        }
+
+        function updateSelection() {
+            selectedSeats = Array.from(document.querySelectorAll(".seat.selected"))
+                                 .map(s => s.dataset.seatNumber);
+            selectedSeatsEl.textContent = selectedSeats.length ? selectedSeats.join(", ") : "None";
+            totalPriceEl.textContent = selectedSeats.length * seatPrice;
+        }
+
+        function renderSleeperLayout() {
+            const rows = [
+                ["1LB", null, "1A", "2W"],
+                ["2LB", null, "4A", "3W"],
+                ["3LB", null, "5A", "6W"],
+                ["4LB", null, "8A", "7W"],
+                ["5LB", null, "9A", "10W"],
+                ["1UB", null, "2UB", "3UB"],
+                ["4UB", null, "5UB", "6UB"],
+                ["7UB", null, "8UB", "9UB"],
+                ["10UB", null, "11UB", "12UB"],
+                ["13UB", null, "14UB", "15UB"]
+            ];
+
+            rows.forEach(row => {
+                const rowDiv = document.createElement("div");
+                rowDiv.classList.add("seat-row");
+
+                row.forEach(pos => {
+                    if (pos === null) {
+                        const aisle = document.createElement("div");
+                        aisle.classList.add("aisle");
+                        rowDiv.appendChild(aisle);
+                    } else {
+                        rowDiv.appendChild(createSeat(pos));
+                    }
+                });
+
+                layout.appendChild(rowDiv);
+            });
+        }
+
+        function renderSeaterLayout() {
+            const rows = [
+                ["1W", "2A", "3W"],
+                ["6W", "5A", "4W"],
+                ["7W", "8A", "9W"],
+                ["12W", "11A", "10W"],
+                ["13W", "14A", "15W"],
+                ["18W", "17A", "16W"],
+                ["19W", "20A", "21W"],
+                ["24W", "23A", "22W"],
+                ["25W", "26A", "27W"],
+                ["31W", "30A", "28W"]
+            ];
+
+            rows.forEach(row => {
+                const rowDiv = document.createElement("div");
+                rowDiv.classList.add("seat-row");
+
+                const leftSeat = createSeat(row[0]);
+                const rightSeatsWrapper = document.createElement("div");
+                rightSeatsWrapper.classList.add("right-seats");
+
+                const rightSeat1 = createSeat(row[1]);
+                const rightSeat2 = createSeat(row[2]);
+
+                rightSeatsWrapper.appendChild(rightSeat1);
+                rightSeatsWrapper.appendChild(rightSeat2);
+
+                rowDiv.appendChild(leftSeat);
+                const aisleDiv = document.createElement("div");
+                aisleDiv.classList.add("aisle");
+                rowDiv.appendChild(aisleDiv);
+                rowDiv.appendChild(rightSeatsWrapper);
+
+                layout.appendChild(rowDiv);
+            });
+
+            // Add upper berths for seater (if needed)
+            const upperBerths = [
+                ["1UB", "2UB", "3UB"],
+                ["4UB", "5UB", "6UB"],
+                ["7UB", "8UB", "9UB"],
+                ["10UB", "11UB", "12UB"],
+                ["13UB", "14UB", "15UB"]
+            ];
+
+            upperBerths.forEach(row => {
+                const rowDiv = document.createElement("div");
+                rowDiv.classList.add("seat-row");
+
+                const leftSeat = createSeat(row[0]);
+                const rightSeatsWrapper = document.createElement("div");
+                rightSeatsWrapper.classList.add("right-seats");
+
+                const rightSeat1 = createSeat(row[1]);
+                const rightSeat2 = createSeat(row[2]);
+
+                rightSeatsWrapper.appendChild(rightSeat1);
+                rightSeatsWrapper.appendChild(rightSeat2);
+
+                rowDiv.appendChild(leftSeat);
+                const aisleDiv = document.createElement("div");
+                aisleDiv.classList.add("aisle");
+                rowDiv.appendChild(aisleDiv);
+                rowDiv.appendChild(rightSeatsWrapper);
+
+                layout.appendChild(rowDiv);
+            });
+        }
+
+        // Render layout based on bus type
+        if (busType === "AC Sleeper" || busType === "Non-AC Sleeper") {
+            renderSleeperLayout();
+        } else if (busType === "AC Seater" || busType === "Non-AC Seater") {
+            renderSeaterLayout();
+        } else {
+            console.warn("Unknown bus type:", busType);
+            layout.innerHTML = "<p>Unknown bus layout. Please check the bus type.</p>";
+        }
+
+        confirmBtn.addEventListener("click", () => {
+    if (!selectedSeats.length) {
+        alert("Please select at least one seat!");
+        return;
+    }
+
+    // Store selected seats and total price in localStorage
+    localStorage.setItem("selectedSeats", JSON.stringify(selectedSeats));
+    localStorage.setItem("totalPrice", selectedSeats.length * seatPrice);
+
+    // Redirect to user details page
+    window.location.href = "user_details.html";
+});
+
+    });
+</script>
+
+</body>
+</html>

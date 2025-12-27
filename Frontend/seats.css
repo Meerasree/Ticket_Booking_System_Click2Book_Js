@@ -1,0 +1,106 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+#legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+#legend .seat {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 5px;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.right-seats {
+    display: flex;
+    gap: 10px;
+}
+
+.bus-layout {
+    margin: 20px 0;
+}
+
+.seat {
+    background-color: #ddd;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin: 5px;
+    cursor: pointer;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seat input {
+    margin-right: 5px;
+    pointer-events: none;
+}
+
+.seat.selected {
+    background-color: #4caf50;
+    color: white;
+}
+
+.seat.booked {
+    background-color: #888;
+    color: white;
+    cursor: not-allowed;
+}
+
+.aisle {
+    width: 40px;
+    height: 40px;
+    margin: 5px;
+}
+
+.summary {
+    margin-top: 30px;
+}
+#confirm-btn {
+    background-color: #4caf50;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#confirm-btn:hover {
+    background-color: #d9534f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+#confirm-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+

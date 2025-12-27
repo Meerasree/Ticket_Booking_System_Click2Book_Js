@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Click2Book</title>
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+    <div class="faq-container">
+        <h2>About Click2Book</h2>
+        <p>Here’s a compilation of all the travel queries you may have. If you don’t find your answer, please contact us.</p>
+        
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">What is Click2Book?</div>
+            <div class="faq-content">Click2Book is an online bus ticket booking platform that allows users to book bus tickets easily, providing seamless travel experiences.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">How do I book a bus ticket?</div>
+            <div class="faq-content">You can book a bus ticket by selecting your departure and arrival locations, choosing a bus operator, and making a secure payment online.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">How do I cancel or reschedule my booking?</div>
+            <div class="faq-content">You can cancel or reschedule your ticket from the "My Bookings" section. Refund policies apply as per the operator's terms.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">What payment methods are accepted?</div>
+            <div class="faq-content">Click2Book accepts payments via credit/debit cards, UPI, net banking, and digital wallets.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">How can I contact customer support?</div>
+            <div class="faq-content">You can reach our 24/7 customer support via live chat, email, or phone.</div>
+        </div>
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">Do I need to create an account to book a ticket?</div>
+            <div class="faq-content">No, you can book as a guest. However, creating an account allows you to track your bookings, receive exclusive offers, and manage cancellations easily.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">Can I change my travel date after booking?</div>
+            <div class="faq-content">Yes, date changes are allowed for selected operators. Visit the "Manage Bookings" section and check if your ticket is eligible for rescheduling.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">What payment options do you accept?</div>
+            <div class="faq-content">
+                We support multiple payment methods, including:
+                <ul>
+                    <li>✔ Credit/Debit Cards</li>
+                    <li>✔ Net Banking</li>
+                    <li>✔ UPI & Digital Wallets</li>
+                    <li>✔ Pay Later Options</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">What should I do if I don’t receive my ticket?</div>
+            <div class="faq-content">If you haven’t received your ticket confirmation within 15 minutes, please check your spam folder or contact our support team for assistance.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">Are there any discounts or promo codes available?</div>
+            <div class="faq-content">Yes! We frequently offer exclusive deals and discount coupons. Check our Offers section or subscribe to our newsletter for updates.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">What happens if my bus/train/flight is delayed or canceled?</div>
+            <div class="faq-content">For delays, you will receive real-time updates via SMS or email. In case of cancellations, refunds or alternative travel options will be provided as per our policy.</div>
+        </div>
+
+        <div class="faq">
+            <div class="faq-label" onclick="toggleFAQ(this)">Can I book group tickets for multiple passengers?</div>
+            <div class="faq-content">Yes, we offer group bookings. You can select multiple seats while booking or contact our support team for bulk reservations.</div>
+        </div>
+    
+    </div>
+
+    <script>function toggleFAQ(element) {
+        var content = element.nextElementSibling;
+        content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+    </script>
+</body>
+</html>

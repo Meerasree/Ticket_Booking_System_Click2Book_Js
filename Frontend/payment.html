@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment - Click2Book</title>
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body>
+    <header>
+        <h1 class="logo">Click2Book</h1>
+        
+    </header>
+  <div class="container">
+    <h2>Payment</h2>
+
+    <div class="summary">
+      <p><strong>Selected Seats:</strong> <span id="seats">None</span></p>
+      <p><strong>Total Amount:</strong> ₹<span id="amount">0</span></p>
+    </div>
+
+    <form class="payment-form">
+      <label for="payment-mode">Select Payment Mode</label>
+      <select id="payment-mode" required>
+        <option value="card">Credit/Debit Card</option>
+        <option value="upi">UPI</option>
+        <option value="netbanking">Net Banking</option>
+        <option value="wallet">UPI apps</option>
+      </select>
+
+      <div id="card-fields" class="payment-section">
+        <label for="card-number">Card Number</label>
+        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19"/>
+
+        <div class="row">
+          <div>
+            <label for="expiry">Expiry</label>
+            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5"/>
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input type="password" id="cvv" placeholder="123" maxlength="3"/>
+          </div>
+        </div>
+      </div>
+
+      <div id="upi-fields" class="payment-section hidden">
+        <label for="upi-id">UPI ID</label>
+        <input type="text" id="upi-id" placeholder="example@upi"/>
+      </div>
+
+      <div id="netbanking-fields" class="payment-section hidden">
+        <label for="bank">Choose Bank</label>
+        <select id="bank">
+          <option>SBI</option>
+          <option>HDFC</option>
+          <option>ICICI</option>
+          <option>Axis Bank</option>
+        </select>
+      </div>
+
+      <div id="wallet-fields" class="payment-section hidden">
+        <label>Select Wallet</label>
+        <div class="wallet-options">
+          <button type="button" class="wallet-btn" id="phonepe-btn">
+            <img src="phonepe-logo.png" alt="PhonePe" />
+          </button>
+          <button type="button" class="wallet-btn" id="amazonpay-btn">
+            <img src="amazonpay-logo.png" alt="Amazon Pay" />
+          </button>
+          <button type="button" class="wallet-btn" id="paytm-btn">
+            <img src="paytm-logo.png" alt="Paytm" />
+          </button>
+          <button type="button" class="wallet-btn" id="mobikwik-btn">
+            <img src="gpay-logo.jpg" alt="Gpay" />
+          </button>
+        </div>
+      </div>
+
+      <button type="submit">Pay Now</button>
+    </form>
+  </div>
+
+  <!-- Loader -->
+  <!-- Animated Loader (Ticket Roll Style) -->
+  <div id="loader-wrapper">
+    <div class="bus-loader">
+      <div class="road"></div>
+      <div class="bus"></div>
+    </div>
+  </div>
+  
+  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const seats = localStorage.getItem("selectedSeats") || "None";
+      const total = localStorage.getItem("totalPrice") || "0";
+
+      document.getElementById("seats").textContent = seats;
+      document.getElementById("amount").textContent = total;
+
+      const modeSelect = document.getElementById("payment-mode");
+      const sections = {
+        card: document.getElementById("card-fields"),
+        upi: document.getElementById("upi-fields"),
+        netbanking: document.getElementById("netbanking-fields"),
+        wallet: document.getElementById("wallet-fields"),
+      };
+
+      modeSelect.addEventListener("change", () => {
+        for (let key in sections) {
+          sections[key].classList.add("hidden");
+        }
+        sections[modeSelect.value].classList.remove("hidden");
+      });
+
+      document.querySelector(".payment-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.getElementById("loader-wrapper").style.display = "flex";
+
+  setTimeout(() => {
+    document.getElementById("loader-wrapper").style.display = "none"; // Hide loader
+    
+    // Delay the popup
+    setTimeout(() => {
+      alert("Payment Successful! Thank you for booking with Click2Book."); // Then show the popup
+
+      window.location.href = "confirmation.html"; // Redirect
+    }, 1000);  // This will delay the popup for 2 seconds after loader is hidden
+  }, 3000);  // This will show the loader for 2 seconds
+});
+const walletBtns = document.querySelectorAll('.wallet-btn');
+
+walletBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Remove 'selected' class from all wallet buttons
+    walletBtns.forEach(button => button.classList.remove('selected'));
+    
+    // Add 'selected' class to the clicked button
+    btn.classList.add('selected');
+  });
+});
+
+
+});
+
+  
+  </script>
+</body>
+</html>

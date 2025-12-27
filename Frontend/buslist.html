@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bus Listing</title>
+  <link rel="stylesheet" href="buslist.css" />
+</head>
+<body>
+
+<div class="main-container">
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <h3>Filter</h3>
+
+    <div class="filter-group">
+      <label for="priceRange">Fare Range:</label>
+      <input type="range" id="priceRange" min="100" max="1000" value="1000" />
+      <p id="priceValue">Up to Rs 1000</p>
+    </div>
+
+    <div class="filter-group">
+      <label for="timeRange">Departure Time (hour):</label>
+      <input type="range" id="timeRange" min="0" max="23" value="23" />
+      <p id="timeValue">Up to 23:59</p>
+    </div>
+  </div>
+
+  <!-- Bus Listing Section -->
+  <div class="bus-list-section" id="bus-list">
+    <!-- Bus Cards will be dynamically added here -->
+  </div>
+</div>
+
+<script>
+    let allBuses = [];
+  
+    async function fetchBuses() {
+      try {
+        const response = await fetch("http://127.0.0.1:8000/buses");
+        allBuses = await response.json();
+        renderBuses(allBuses);
+      } catch (error) {
+        console.error("Error fetching buses:", error);
+      }
+    }
+  
+    function renderBuses(busArray) {
+      const busList = document.getElementById("bus-list");
+      busList.innerHTML = "";
+  
+      if (busArray.length === 0) {
+        busList.innerHTML = "<p>No buses match the filters.</p>";
+        return;
+      }
+  
+      busArray.forEach((bus, index) => {
+        const busCard = `
+          <div class="bus-card">
+            <div class="bus-header">
+              <h4>${bus.name}</h4>
+              <span>${bus.type}</span>
+            </div>
+            <div class="bus-info">
+              <div class="bus-time">
+                <strong>${bus.departureTime}</strong> ➝ <strong>${bus.arrivalTime}</strong><br/>
+                <small>${bus.duration}</small>
+              </div>
+              <div class="bus-meta">
+                <p>Rs ${bus.price}</p>
+                <p>${bus.seatsAvailable} Seats Available</p>
+                <button onclick="selectBus(${index})">View Seats</button>
+              </div>
+            </div>
+          </div>
+        `;
+        busList.innerHTML += busCard;
+      });
+    }
+  
+  
+    function filterBuses() {
+      const priceLimit = document.getElementById("priceRange").value;
+      const timeLimit = document.getElementById("timeRange").value;
+  
+      document.getElementById("priceValue").textContent = `Up to Rs ${priceLimit}`;
+      document.getElementById("timeValue").textContent = `Up to ${timeLimit}:59`;
+  
+      const filtered = allBuses.filter(bus => {
+        const hour = parseInt(bus.departureTime.split(":")[0]);
+        return bus.price <= priceLimit && hour <= timeLimit;
+      });
+  
+      renderBuses(filtered);
+    }
+  
+    function selectBus(index) {
+  const selectedBus = allBuses[index];
+
+  // Save bus details to localStorage
+  localStorage.setItem("selectedBusPrice", selectedBus.price);
+  localStorage.setItem("selectedBusType", selectedBus.type);
+ 
+  localStorage.setItem("departureDate", selectedBus.departureDate); // Make sure this key exists in bus object
+  localStorage.setItem("departureTime", selectedBus.departureTime);
+
+  // Optionally store full object if needed
+  localStorage.setItem("selectedBus", JSON.stringify(selectedBus));
+
+  // Navigate to seat selection page
+  window.location.href = "seats.html";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("priceRange").addEventListener("input", filterBuses);
+  document.getElementById("timeRange").addEventListener("input", filterBuses);
+  fetchBuses();
+});
+
+  </script>
+  
+
+</body>
+</html>

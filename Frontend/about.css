@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    padding: 20px;
+}
+
+.faq-container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.faq {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+.faq:last-child {
+    border-bottom: none;
+}
+
+.faq-label {
+    display: block;
+    padding: 15px;
+    background: #d9534f;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.faq-content {
+    display: none;
+    padding: 10px;
+    background: #f1f1f1;
+    border-radius: 5px;
+}

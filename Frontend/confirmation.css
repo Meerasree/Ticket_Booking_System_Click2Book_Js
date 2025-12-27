@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #f6f7fb, #e4ecf7);
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 30px;
+    color: #d9534f;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+main {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirmation-box {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    width: 650px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add ribbon or decorative element */
+.confirmation-box {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 20px 20px 20px 0; /* Only remove the curve on the right bottom corner */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    width: 650px;
+    position: relative;
+    overflow: hidden;
+}
+
+
+h2 {
+    text-align: center;
+    color: #d9534f;
+    margin-bottom: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.details-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    z-index: 1;
+    position: relative;
+}
+
+.left-column,
+.right-column {
+    flex: 1;
+    min-width: 250px;
+}
+
+.details p {
+    margin: 12px 0;
+    font-size: 16px;
+    color: #333;
+    position: relative;
+    padding-left: 18px;
+}
+
+.details p::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: #5cb85c;
+    font-size: 14px;
+}
+
+.details span {
+    font-weight: bold;
+    color: #000;
+}
+
+.note {
+    margin-top: 30px;
+    font-size: 13px;
+    background: #fff3cd;
+    color: #856404;
+    padding: 15px 20px;
+    border-left: 4px solid #ffc107;
+    border-radius: 6px;
+    z-index: 1;
+    position: relative;
+}
+
+/* Optional: Fade-in animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.confirmation-box {
+    animation: fadeInUp 0.6s ease;
+}
+.element {
+    animation: fadeInUp 0.6s ease-in-out;
+}
